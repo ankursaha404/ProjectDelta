@@ -25,6 +25,9 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      {/* Decorative brand artwork */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/cover-horizon.svg" alt="" className="reveal-img h-[40svh] w-full object-cover sm:h-[60svh]" />
       <Story />
       <MissionVision />
       <CoreValues />

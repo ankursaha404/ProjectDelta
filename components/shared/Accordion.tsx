@@ -53,7 +53,7 @@ export function Accordion({ items, allowMultiple = false, defaultOpenId, classNa
               aria-controls={`accordion-panel-${item.id}`}
               className="flex w-full items-center justify-between gap-6 py-6 text-left"
             >
-              <span className="text-base font-medium text-white sm:text-lg">{item.question}</span>
+              <span className="font-display text-xl text-white sm:text-2xl">{item.question}</span>
               <span
                 className={cn(
                   "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-transform duration-300",

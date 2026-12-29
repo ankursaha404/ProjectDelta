@@ -11,11 +11,18 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
+        display: ["var(--font-display)", "Didot", "serif"],
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
-        black: "#000000",
-        white: "#ffffff",
+        black: "#080809",
+        white: "#E8E1DF",
+        wine: "#151014",
+        burgundy: "#35101F",
+        maroon: "#590D25",
+        crimson: "#851C3A",
+        rose: "#C04A65",
+        champagne: "#D7B7A0",
       },
       maxWidth: {
         "8xl": "88rem",

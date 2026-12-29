@@ -34,28 +34,22 @@ export async function FeaturedProjects() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-          {items.map((project) => (
-            <Link key={project.id} href={`/projects/${project.slug}`} className="group flex flex-col gap-4">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white/5">
+        <div className="flex flex-col gap-20 lg:gap-32">
+          {items.map((project, i) => (
+            <Link key={project.id} href={`/projects/${project.slug}`} className="group grid items-end gap-6 lg:grid-cols-12 lg:gap-10">
+              <div className={`reveal-img relative aspect-[16/10] overflow-hidden bg-burgundy lg:col-span-8 ${i % 2 ? "lg:order-2" : ""}`}>
                 <Image
                   src={project.coverImage.src}
                   alt={project.coverImage.alt}
                   fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(min-width: 1024px) 66vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-lg font-medium text-white">{project.title}</h3>
-                  <p className="text-sm text-white/50">
-                    {[project.client, project.year].filter(Boolean).join(" — ")}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-wide text-white/60">
-                  {project.category}
-                </span>
+              <div className="flex flex-col gap-3 border-t border-champagne/40 pt-5 lg:col-span-4">
+                <h3 className="font-display text-3xl text-white sm:text-4xl">{project.title}</h3>
+                <p className="text-sm leading-relaxed text-white/70">{project.summary}</p>
+                <p className="text-sm text-champagne">{[project.client, project.year, project.category].filter(Boolean).join(", ")}</p>
               </div>
             </Link>
           ))}

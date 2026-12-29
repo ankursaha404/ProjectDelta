@@ -20,8 +20,15 @@ interface ProjectHeroProps {
  */
 export function ProjectHero({ project }: ProjectHeroProps) {
   return (
-    <section className="border-b border-white/10 pb-16 pt-12 sm:pt-16">
-      <Container>
+    <section className="border-b border-white/10 pb-16">
+      <div className="relative isolate flex min-h-[70svh] items-end overflow-hidden pb-10 pt-32">
+        <Image src={project.coverImage.src} alt={project.coverImage.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/50 to-burgundy/20" />
+        <Container>
+          <h1 className="max-w-5xl text-5xl font-medium leading-none text-white sm:text-7xl lg:text-8xl">{project.title}</h1>
+        </Container>
+      </div>
+      <Container className="pt-10">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.15em] text-white/40">
@@ -36,9 +43,7 @@ export function ProjectHero({ project }: ProjectHeroProps) {
               <span>{project.year}</span>
             </div>
 
-            <h1 className="max-w-4xl text-4xl font-medium tracking-tight text-white sm:text-5xl md:text-6xl">
-              {project.title}
-            </h1>
+
 
             <p className="max-w-2xl text-base text-white/60 sm:text-lg">{project.summary}</p>
 
@@ -58,16 +63,6 @@ export function ProjectHero({ project }: ProjectHeroProps) {
             </div>
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white/5">
-            <Image
-              src={project.coverImage.src}
-              alt={project.coverImage.alt}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
-          </div>
         </div>
       </Container>
     </section>

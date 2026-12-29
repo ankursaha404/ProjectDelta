@@ -63,3 +63,63 @@ button:not(:disabled):active {
     scroll-behavior: auto !important;
   }
 }
+
+/* Theme: obsidian and maroon */
+h1, h2 { font-family: var(--font-display), Didot, serif; font-optical-sizing: auto; text-wrap: balance; }
+::selection { background: #851C3A; color: #E8E1DF; }
+:focus-visible { outline-color: #D7B7A0; }
+a.bg-white.text-black, button.bg-white.text-black { background: #851C3A; color: #E8E1DF; }
+a.bg-white.text-black:hover, button.bg-white.text-black:hover:not(:disabled) { background: #9d2546; opacity: 1; }
+input:focus, textarea:focus, select:focus { border-color: #C04A65; }
+select option { background: #151014; }
+/* Alternating tonal depth between page sections */
+#main-content section:nth-of-type(even) { background-image: linear-gradient(180deg, #151014, #100c10); }
+#main-content article.border, #main-content div.rounded-2xl.border { background-color: rgb(53 16 31 / 0.22); }
+#main-content article.border:hover { border-color: rgb(192 74 101 / 0.55); }
+footer { background: linear-gradient(180deg, #151014, #35101F); }
+
+.delta path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s cubic-bezier(.16,1,.3,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .delta path { animation-delay: 0s !important; } }
+h1, h2 { font-optical-sizing: none; font-variation-settings: "opsz" 36; }
+
+/* Images unveil as they scroll into view, where the browser supports it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-img { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes unveil { from { clip-path: inset(18% 8%); } to { clip-path: inset(0); } }
+
+/* Inner page openings */
+#main-content section:first-of-type:has(h1):not(:has(.delta, img)) {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: radial-gradient(80% 90% at 90% 0%, #590D25, #35101F 40%, #080809 75%);
+}
+#main-content section:first-of-type:has(h1):not(:has(.delta, img))::after {
+  content: ""; position: absolute; z-index: -1; right: -6rem; top: 2rem; width: 34rem; aspect-ratio: 1.11;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90' fill='none' stroke='%23C04A65' stroke-width='.25'%3E%3Cpath d='M50 2 98 86H2ZM50 18 84 78H16ZM50 34 70 70H30ZM50 50 56 62H44Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: .55; pointer-events: none;
+}
+#main-content h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 1; }
+
+/* Forms: ruled fields on a tinted panel */
+#main-content form { background: rgb(21 16 20 / .85); border-top: 2px solid #851C3A; padding: clamp(1.25rem, 4vw, 2.5rem); }
+#main-content form :is(input:not([type=checkbox], [type=radio]), textarea, select) {
+  background-color: transparent; border-width: 0 0 1px; border-color: rgb(215 183 160 / .4); border-radius: 0; padding-left: 0; font-size: 1rem;
+}
+#main-content form :is(input, textarea, select):focus { border-color: #C04A65; box-shadow: 0 1px 0 #C04A65; }
+#main-content form [aria-invalid="true"] { border-color: #C04A65; }
+
+/* Quotes, navigation */
+#main-content blockquote { font-family: var(--font-display), serif; font-size: clamp(1.4rem, 3vw, 2.25rem); line-height: 1.35; }
+header nav a { text-underline-offset: 8px; text-decoration: 1px underline transparent; }
+header nav a:hover, header nav a[aria-current="page"] { text-decoration-color: #D7B7A0; }
+#main-content .grid h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+
+/* Page transition. pointer-events: none keeps the page usable throughout. */
+.curtain { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; pointer-events: none; background: linear-gradient(160deg, #851C3A, #590D25 35%, #35101F 70%, #080809); animation: lift 900ms cubic-bezier(.76,0,.24,1) forwards; }
+.curtain svg { width: 5rem; animation: mark 900ms ease both; }
+@keyframes lift { 0%, 30% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes mark { 0% { opacity: 0; transform: translateY(1rem); } 30% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: translateY(-2rem); } }
+@media (prefers-reduced-motion: reduce) { .curtain { display: none; } }

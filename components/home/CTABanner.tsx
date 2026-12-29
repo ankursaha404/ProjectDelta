@@ -5,16 +5,16 @@ import { SectionWrapper } from "@/components/shared/SectionWrapper";
 
 export function CTABanner() {
   return (
-    <SectionWrapper id="start-a-project" divider="top" spacing="loose">
+    <SectionWrapper id="start-a-project" divider="top" spacing="loose" className="!bg-maroon !bg-none">
       <Container>
-        <div className="flex flex-col items-start gap-8">
-          <h2 className="max-w-3xl text-3xl font-medium tracking-tight text-white sm:text-5xl">
+        <div className="flex flex-col items-center gap-10 text-center">
+          <h2 className="max-w-4xl text-4xl font-medium leading-tight text-white sm:text-6xl lg:text-7xl">
             Have a project in mind? Let&apos;s build it together.
           </h2>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <Link
               href="/contact"
-              className="flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-opacity hover:opacity-90"
+              className="flex items-center justify-center rounded-full !bg-white px-8 py-4 text-sm font-medium !text-black"
             >
               Start a project
             </Link>

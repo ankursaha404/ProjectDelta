@@ -64,10 +64,10 @@ export function ProcessTimeline() {
             <motion.li
               key={step.number}
               variants={item}
-              className="flex flex-col gap-4 border-t border-white/10 pt-6"
+              className="flex flex-col gap-4 border-t-2 border-crimson pt-6 lg:even:mt-16"
             >
-              <span className="text-sm font-medium text-white/40">{step.number}</span>
-              <h3 className="text-lg font-medium text-white">{step.title}</h3>
+              <span className="font-display text-7xl leading-none text-champagne">{step.number}</span>
+              <h3 className="font-display text-2xl text-white">{step.title}</h3>
               <p className="text-sm leading-relaxed text-white/60">{step.description}</p>
             </motion.li>
           ))}

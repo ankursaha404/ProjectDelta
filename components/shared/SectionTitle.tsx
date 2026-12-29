@@ -32,7 +32,7 @@ export function SectionTitle({
       )}
     >
       {eyebrow ? (
-        <span className="text-xs font-medium uppercase tracking-[0.2em] text-white/50">
+        <span className="text-sm text-champagne">
           {eyebrow}
         </span>
       ) : null}

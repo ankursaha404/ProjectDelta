@@ -22,9 +22,9 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex flex-col gap-4 rounded-2xl border border-white/10 p-3 transition-colors hover:border-white/30"
+      className="group flex flex-col gap-4 border-b border-white/15 pb-4 transition-colors hover:border-champagne"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white/5">
+      <div className="relative aspect-[4/3] reveal-img w-full overflow-hidden bg-burgundy">
         <Image
           src={project.coverImage.src}
           alt={project.coverImage.alt}
@@ -43,7 +43,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           <span className="text-xs text-white/40">{project.year}</span>
         </div>
 
-        <h3 className="text-xl font-medium tracking-tight text-white">{project.title}</h3>
+        <h3 className="font-display text-3xl text-white">{project.title}</h3>
         <p className="text-sm text-white/60">{project.summary}</p>
 
         <TechStackTags tags={project.tags.slice(0, 3)} className="mt-1" />

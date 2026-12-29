@@ -7,6 +7,7 @@ import { defaultMetadata } from "@/lib/metadata";
 import { getPublicProjects, getPublicServices } from "@/lib/public-content";
 import { buildNav } from "@/lib/navigation";
 import { buildSearchIndex } from "@/lib/search";
+import { PageCurtain } from "@/components/shared/PageCurtain";
 import "./globals.css";
 
 // Self-hosted so builds never depend on reaching Google Fonts.
@@ -17,10 +18,17 @@ const inter = localFont({
   display: "swap",
 });
 
+const display = localFont({
+  src: "./fonts/display.woff2",
+  weight: "400 900",
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const metadata = defaultMetadata;
 
 export const viewport = {
-  themeColor: "#000000",
+  themeColor: "#080809",
   width: "device-width",
   initialScale: 1,
 };
@@ -33,7 +41,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const [services, projects] = await Promise.all([getPublicServices(), getPublicProjects()]);
 
   return (
-    <html lang="en" className={`dark ${inter.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable} ${display.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-black font-sans text-white antialiased">
         <a
           href="#main-content"
@@ -42,6 +50,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           Skip to content
         </a>
         <MotionProvider>
+          <PageCurtain />
           <Header nav={buildNav(services)} searchIndex={buildSearchIndex(services, projects)} />
           <main id="main-content" className="flex-1">
             {children}

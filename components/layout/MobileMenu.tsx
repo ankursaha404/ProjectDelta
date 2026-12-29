@@ -44,7 +44,7 @@ export function MobileMenu({ items, open, onClose }: MobileMenuProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex flex-col bg-black lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-gradient-to-b from-black via-wine to-maroon lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
@@ -76,7 +76,7 @@ export function MobileMenu({ items, open, onClose }: MobileMenuProps) {
                     key={item.label}
                     href={item.href}
                     onClick={onClose}
-                    className="border-b border-white/10 py-4 text-xl font-medium text-white"
+                    className="border-b border-white/10 py-4 font-display text-3xl text-white"
                   >
                     {item.label}
                   </Link>
@@ -89,7 +89,7 @@ export function MobileMenu({ items, open, onClose }: MobileMenuProps) {
                     type="button"
                     onClick={() => setExpanded(isExpanded ? null : item.label)}
                     aria-expanded={isExpanded}
-                    className="flex w-full items-center justify-between py-4 text-xl font-medium text-white"
+                    className="flex w-full items-center justify-between py-4 font-display text-3xl text-white"
                   >
                     {item.label}
                     <svg

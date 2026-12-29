@@ -67,30 +67,18 @@ export async function ServicesGrid() {
           title="Services built around outcomes"
           description="From positioning to production — every discipline a modern brand and product needs, under one roof."
         />
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="border-t border-white/15">
           {items.map((service) => (
             <Link
               key={service.id}
               href={`/services/${service.slug}`}
-              className="group flex flex-col gap-4 bg-black p-8 outline outline-1 outline-white/10 transition-colors hover:bg-white/[0.04]"
+              className="group grid gap-3 border-b border-white/15 py-8 transition-colors hover:bg-maroon/30 md:grid-cols-12 md:items-center md:px-4"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-white">
-                {icons[service.icon] ?? icons.code}
-              </span>
-              <h3 className="text-lg font-medium text-white">{service.title}</h3>
-              <p className="text-sm leading-relaxed text-white/60">{service.shortDescription}</p>
-              <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-white/70 transition-colors group-hover:text-white">
-                Learn more
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path
-                    d="M3 11L11 3M11 3H4M11 3V10"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+              <span className="text-champagne md:col-span-1">{icons[service.icon] ?? icons.code}</span>
+              <h3 className="font-display text-3xl text-white transition-transform duration-500 group-hover:translate-x-2 sm:text-4xl md:col-span-6">
+                {service.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-white/70 md:col-span-5">{service.shortDescription}</p>
             </Link>
           ))}
         </div>

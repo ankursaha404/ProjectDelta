@@ -26,7 +26,7 @@ export function StatsCounter() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.id} className="flex flex-col gap-2">
-              <span className="text-4xl font-medium tracking-tight text-white sm:text-5xl">
+              <span className="font-display text-6xl text-champagne sm:text-8xl">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </span>
               <span className="text-sm text-white/50">{stat.label}</span>
